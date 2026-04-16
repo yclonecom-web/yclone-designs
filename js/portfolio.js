@@ -131,11 +131,23 @@ function setupSearch() {
 
     searchInput.addEventListener('input', (e) => {
         const query = e.target.value.toLowerCase().trim();
-        
+
+        // Empty query: restore the full list instantly.
+        if (!query) {
+            renderProjects(allProjects);
+            return;
+        }
+
         const filteredProjects = allProjects.filter(p => {
-            return p.title.toLowerCase().includes(query) || 
-                   p.category.toLowerCase().includes(query) || 
-                   p.year.toString().includes(query);
+            const title = (p.title || '').toLowerCase();
+            const desc = (p.desc || '').toLowerCase();
+            const category = (p.category || '').toLowerCase();
+            const year = p.year != null ? p.year.toString() : '';
+
+            return title.includes(query) ||
+                   desc.includes(query) ||
+                   category.includes(query) ||
+                   year.includes(query);
         });
 
         renderProjects(filteredProjects);
