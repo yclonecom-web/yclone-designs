@@ -23,3 +23,11 @@
 .bts{padding-block:clamp(3rem,8vw,6rem)}.bts h2{font-size:clamp(2rem,5vw,3.6rem)}
 .embed{margin:2rem 0}.post-media{margin-top:3rem}
 img.is-missing{object-fit:contain}
+
+/* project card sizes (set per project in admin) */
+.portfolio-grid{grid-auto-flow:dense;align-items:start}
+.portfolio-grid .sz-square .shot{aspect-ratio:1}.portfolio-grid .sz-tall .shot{aspect-ratio:3/5}
+.portfolio-grid>li.sz-landscape{grid-column:span 8}.portfolio-grid>li.sz-landscape .shot{aspect-ratio:16/10}
+.portfolio-grid>li.sz-wide{grid-column:1/-1}.portfolio-grid>li.sz-wide .shot{aspect-ratio:21/9}
+@media(max-width:60rem){.portfolio-grid>li.sz-landscape{grid-column:1/-1}}
+@media(max-width:40rem){.portfolio-grid>li[class*=sz-]{grid-column:1/-1}.portfolio-grid>li.sz-wide .shot{aspect-ratio:16/10}}
