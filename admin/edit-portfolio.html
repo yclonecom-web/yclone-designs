@@ -41,7 +41,7 @@
 
     <!-- Modal -->
     <div class="modal-overlay" id="modal-overlay">
-        <div class="project-modal">
+        <div class="project-modal" style="max-height:92vh;overflow:auto">
             <h2 id="modal-title">Add Project</h2>
             <form id="project-form">
                 <input type="hidden" id="doc-id">
@@ -57,6 +57,23 @@
                     </div>
                 </div>
 
+                <div class="form-row" style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <div class="form-group" style="flex:1; min-width:200px;">
+                        <label for="category">Category</label>
+                        <input type="text" id="category" class="form-control" list="cat-list" placeholder="e.g. Brand Identity" autocomplete="off">
+                        <datalist id="cat-list"></datalist>
+                    </div>
+                    <div class="form-group" style="flex:1; min-width:200px;">
+                        <label for="size">Card size on the Work page</label>
+                        <select id="size" class="form-control">
+                            <option value="standard">Standard (portrait 4:5)</option>
+                            <option value="square">Square (1:1)</option>
+                            <option value="landscape">Landscape (wide 16:10)</option>
+                            <option value="tall">Tall (extra portrait)</option>
+                            <option value="wide">Banner (full width 21:9)</option>
+                        </select>
+                    </div>
+                </div>
                 <div class="form-group">
                     <label>Slug (URL Identifier)</label>
                     <input type="text" id="slug" class="form-control" placeholder="e.g., brand-identity-design">
@@ -91,6 +108,17 @@
                     </div>
                 </div>
 
+                <fieldset style="border:1px solid #ddd; padding:10px 12px; margin:0 0 15px;">
+                    <legend style="font-weight:600; padding:0 6px;">Extra media (shown in the project preview)</legend>
+                    <p style="font-size:.85rem; color:#666; margin:0 0 8px;">One link per line. Add a caption after a bar: <code>https://link | Process sketches</code>. Google Drive files must be shared as "Anyone with the link: Viewer".</p>
+                    <div class="form-group"><label for="mediaImages">More images</label>
+                        <textarea id="mediaImages" class="form-control" rows="3" placeholder="https://i.ibb.co/...&#10;https://drive.google.com/file/d/..."></textarea></div>
+                    <div class="form-group"><label for="mediaVideos">Videos (YouTube or Vimeo)</label>
+                        <textarea id="mediaVideos" class="form-control" rows="2" placeholder="https://youtu.be/..."></textarea></div>
+                    <div class="form-group" style="margin-bottom:0;"><label for="mediaDocs">Documents (PDF, Drive Doc/Slides/Sheets)</label>
+                        <textarea id="mediaDocs" class="form-control" rows="2" placeholder="https://drive.google.com/file/d/.../view"></textarea></div>
+                    <small id="media-count" style="color:#666;"></small>
+                </fieldset>
                 <div class="form-group">
                     <label>Content (Full Article/Case Study)</label>
                     <textarea id="content" class="form-control" rows="5"></textarea>
@@ -121,6 +149,13 @@
         const form = document.getElementById('project-form');
         const imageInput = document.getElementById('imageImageUrl');
         const imagePreview = document.getElementById('image-preview');
+        const $f = id => document.getElementById(id);
+        const catSet = new Set(['Brand Identity', 'Social Media', 'Print', 'Logo Design']);
+        const toLines = v => (Array.isArray(v) ? v : v ? [v] : []).flatMap(i => typeof i === 'string' ? i.split(/\s+/).filter(Boolean) : [i]).map(i => typeof i === 'string' ? i : (i.caption ? `${i.url} | ${i.caption}` : i.url)).join('\n');
+        const fromLines = id => $f(id).value.split('\n').map(s => s.trim()).filter(Boolean).map(s => { const [u, ...c] = s.split('|'), url = u.trim(), cap = c.join('|').trim(); return cap ? { url, caption: cap } : url; });
+        const badLink = a => a.map(i => typeof i === 'string' ? i : i.url).find(u => !/^https?:\/\//i.test(u));
+        const countMedia = () => { const n = ['mediaImages', 'mediaVideos', 'mediaDocs'].map(i => fromLines(i).length); $f('media-count').textContent = `${n[0]} image(s), ${n[1]} video(s), ${n[2]} document(s)`; };
+        ['mediaImages', 'mediaVideos', 'mediaDocs'].forEach(i => $f(i).addEventListener('input', countMedia));
 
         // Preview Image on Input Change
         imageInput.addEventListener('input', () => {
@@ -147,7 +182,7 @@
                 }
 
                 snapshot.forEach(doc => {
-                    const data = doc.data();
+                    const data = doc.data(); if (data.category) catSet.add(data.category);
                     const card = document.createElement('div');
                     card.className = 'project-card';
                     card.innerHTML = `
@@ -156,6 +191,7 @@
                         </div>
                         <div class="project-content">
                             <h3>${data.ProjectName}</h3>
+                            <small style="color:#666">${data.category || 'No category'} &middot; ${data.size || 'standard'} &middot; ${(Array.isArray(data.media) ? data.media.length : 0) + (data.videoUrl ? 1 : 0) + (data.docUrl ? 1 : 0)} extra</small>
                             <p>${data.excerpt || ''}</p>
                             <div class="project-actions">
                                 <button class="btn-edit" data-id="${doc.id}">Edit</button>
@@ -166,6 +202,7 @@
                     container.appendChild(card);
                 });
 
+                $f('cat-list').innerHTML = [...catSet].map(c => `<option value="${c.replace(/"/g, '&quot;')}">`).join('');
                 // Attach listeners
                 document.querySelectorAll('.btn-delete').forEach(btn => {
                     btn.addEventListener('click', () => deleteProject(btn.dataset.id));
@@ -184,7 +221,7 @@
         document.getElementById('add-project-btn').addEventListener('click', () => {
             form.reset();
             document.getElementById('doc-id').value = '';
-            imagePreview.style.display = 'none';
+            imagePreview.style.display = 'none'; countMedia();
             document.getElementById('modal-title').textContent = "Add Project";
             modal.classList.add('active');
         });
@@ -199,6 +236,9 @@
 
             try {
                 const docId = document.getElementById('doc-id').value;
+                const media = fromLines('mediaImages'), videoUrl = fromLines('mediaVideos'), docUrl = fromLines('mediaDocs');
+                const bad = badLink([...media, ...videoUrl, ...docUrl]);
+                if (bad) { alert('Each media line must start with https://. Check: ' + bad); saveBtn.disabled = false; saveBtn.innerText = 'Save Project'; return; }
 
                 const projectData = {
                     ProjectName: document.getElementById('ProjectName').value,
@@ -212,8 +252,11 @@
                     featured: document.getElementById('featured').checked,
                     published: document.getElementById('published').checked,
                     imageImageUrl: document.getElementById('imageImageUrl').value,
-                    createdAt: Timestamp.now()
+                    category: $f('category').value.trim() || 'Design',
+                    size: $f('size').value,
+                    media, videoUrl, docUrl
                 };
+                if (!docId) projectData.createdAt = Timestamp.now();
 
                 if(docId) {
                     await updateDoc(doc(db, 'portfolio', docId), projectData);
@@ -257,6 +300,8 @@
                 document.getElementById('cta').value = data.cta || '';
                 document.getElementById('content').value = data.content || '';
                 document.getElementById('imageImageUrl').value = data.imageImageUrl || '';
+                $f('category').value = data.category || ''; $f('size').value = data.size || 'standard';
+                $f('mediaImages').value = toLines(data.media); $f('mediaVideos').value = toLines(data.videoUrl || data.videos); $f('mediaDocs').value = toLines(data.docUrl || data.docs); countMedia();
                 document.getElementById('featured').checked = data.featured || false;
                 document.getElementById('published').checked = data.published || false;
                 
