@@ -1,0 +1,39 @@
+/* Inner-page scroll scenes. Same idea as the homepage: the blue "clone" plate drifts out of register, then locks in. */
+:root{--hp:0}
+.fx .hero-title,.fx .page-top h1{text-shadow:calc(.015em + var(--hp)*.1em) calc(.01em + var(--hp)*.07em) 0 var(--blue);translate:0 calc(var(--hp)*-36px)}
+.fx .hero-subtitle,.fx .hero-tag,.fx .page-top p{opacity:calc(1 - var(--hp)*.6)}
+.hud{position:fixed;left:1rem;bottom:1rem;z-index:40;display:flex;align-items:center;gap:.5rem;padding:.35rem .9rem .35rem .45rem;border-radius:99px;background:var(--ink);color:var(--paper);font:600 .85rem var(--sans);pointer-events:none}
+.hud svg{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:2;transform:rotate(calc(var(--r,0)*1deg))}
+.fx .snap span{--w:1;display:inline-block;margin-right:.26em;opacity:calc(.25 + .75*var(--w));text-shadow:calc((1 - var(--w))*.14em) calc((1 - var(--w))*.1em) 0 var(--blue)}
+.fx .reg{translate:calc((1 - var(--w,1))*var(--rx,-36px)) 0;opacity:calc(.15 + .85*var(--w,1))}
+.fx label.reg,.fx .reg>label,.fx .reg h3{text-shadow:calc((1 - var(--w,1))*.2em) calc((1 - var(--w,1))*.12em) 0 var(--blue)}
+/* plates (about portrait) */
+.fx .image-frame{position:relative;aspect-ratio:4/5;isolation:isolate;box-shadow:none;margin:0 20px 20px 0}
+.fx .plate{position:absolute;inset:0;overflow:hidden}.fx .plate img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;aspect-ratio:auto}
+.fx .plate.clone{background:var(--blue);transform:translate(calc(20px + var(--ro,0)*70px - var(--px,0)*20px),calc(20px + var(--ro,0)*50px - var(--py,0)*16px))}
+.fx .plate.clone img{mix-blend-mode:multiply;filter:grayscale(1) contrast(1.3)}
+.fx .plate.ink{mix-blend-mode:multiply;transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*8px))}.fx .plate.ink img{filter:grayscale(1) contrast(1.55) brightness(1.18)}
+/* services: cards stack and sink as the next one lands */
+.fx .service-card{position:sticky;top:calc(5.5rem + var(--i,0)*.9rem);display:grid;grid-template-columns:1fr 1.2fr;align-content:space-between;min-height:min(62svh,34rem);margin-bottom:1.5rem;padding:clamp(1.4rem,3vw,2.6rem);border:1.5px solid var(--ink);scale:var(--s,1);transform-origin:50% 0;filter:brightness(var(--b,1))}
+.fx .service-card[style*="flex"]{display:grid!important}
+.fx .service-card:last-child{border-bottom:1.5px solid var(--ink)}
+.fx .service-card h3{font-size:clamp(2.3rem,6vw,5.2rem);line-height:.92}
+.fx .service-card.c0{background:var(--paper)}.fx .service-card.c1{background:var(--blue);color:#fff;border-color:var(--blue)}.fx .service-card.c2{background:var(--ink);color:var(--paper)}
+.fx .service-card.c1 .go,.fx .service-card.c2 .go{color:#fff}.fx .service-card.c1 .service-tags span,.fx .service-card.c2 .service-tags span{color:inherit;border-color:rgba(255,255,255,.5)}
+.fx .service-card:hover{padding-inline:clamp(1.4rem,3vw,2.6rem)}
+@media(max-width:48rem){.fx .service-card,.fx .service-card[style*="flex"]{grid-template-columns:1fr}}
+/* portfolio: work "develops" from blue plate to colour as it reaches the middle of the screen */
+.fx .portfolio-grid>.card{isolation:isolate;translate:0 var(--ty,0px)}
+.fx .portfolio-grid>.card::before{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:4/5;background:var(--blue);z-index:-1;transform:translate(calc(10px + var(--v,0)*5px),calc(10px + (1 - var(--d,1))*18px))}
+.fx .portfolio-grid .shot img{filter:grayscale(calc(1 - var(--d,1))) contrast(1.05);scale:calc(1.14 - var(--d,1)*.14)}
+.fx .portfolio-grid>.card .shot{skew:calc(var(--v,0)*1deg) 0}
+/* blog: pictures slide open from alternating sides, titles counter-drift */
+.fx .blog-card .card-image{clip-path:inset(0 calc((1 - var(--t,1))*100%) 0 0)}.fx .blog-card.r .card-image{clip-path:inset(0 0 0 calc((1 - var(--t,1))*100%))}
+.fx .blog-card .card-content{translate:calc((1 - var(--t,1))*var(--dir,1)*60px) 0;opacity:calc(.2 + .8*var(--t,1))}
+.fx .blog-card .card-image img{scale:calc(1.25 - var(--t,1)*.25)}
+/* contact: live progress plate */
+.fx .fill{position:sticky;top:4.5rem;z-index:5;background:var(--paper);padding:.8rem 0 1rem;margin-bottom:1rem;font-weight:600;font-size:.95rem}
+.fx .fill i{display:block;position:relative;height:10px;margin-top:.5rem;border:1.5px solid var(--ink)}
+.fx .fill i::before,.fx .fill i::after{content:"";position:absolute;left:0;top:-1.5px;bottom:-1.5px;width:calc(var(--f,0)*100%);transition:width .5s var(--ease)}
+.fx .fill i::before{background:var(--blue);transform:translate(7px,5px)}.fx .fill i::after{background:var(--ink)}
+.fx .submit-btn{translate:var(--mx,0px) var(--my,0px);transition:background .3s,translate .25s var(--ease)}
