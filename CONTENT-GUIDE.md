@@ -13,6 +13,8 @@ Everything is a link. Paste it in the field, the site works out what it is.
 ## Collections
 **portfolio** (the Work page and home page): `ProjectName`, `category`, `description`, `projectLink`, `cta`, `order` (number, lower first, optional), `featured` (true/false), `published` (false hides it), `createdAt`.
 Media on a project (all optional, all become the gallery in the project preview):
+- `category`: shown as a filter chip on the Work page (admin has a Category field)
+- `size`: `standard`, `square`, `landscape`, `tall` or `wide` sets the card shape on the Work page
 - `imageImageUrl`: the cover image (keep using this)
 - `media`: an array of extra image / Drive links
 - `videoUrl`: a YouTube link (or an array of them)
