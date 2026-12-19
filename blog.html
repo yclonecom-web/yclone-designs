@@ -1,167 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog | Yclone Design Insights</title>
-    <meta property="og:title" content="Yclone | Graphic Design Studio" />
-<meta property="og:description" content="Visual Stories, Masterfully Crafted — brand identity, social media, digital art." />
-<meta property="og:image" content="https://yclonecom-web.github.io/yclone-designs/assets/images/meta-2.png" />
-<meta property="og:url" content="https://yclonecom-web.github.io/yclone-designs/" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Yclone" />
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal | Yclone Graphic Design</title><meta name="description" content="Tutorials, industry trends and deep dives into the creative process."><meta property="og:title" content="Yclone | Graphic Design Studio"><meta property="og:description" content="Visual Stories, Masterfully Crafted: brand identity, social media, digital art."><meta property="og:image" content="https://yclonecom-web.github.io/yclone-designs/assets/images/meta-2.png"><meta property="og:url" content="https://yclonecom-web.github.io/yclone-designs/"><meta property="og:type" content="website"><meta property="og:site_name" content="Yclone"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yclonecom-web.github.io/yclone-designs/assets/images/meta-2.png"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/media.css"><link rel="stylesheet" href="css/fx.css"><script>document.documentElement.classList.add("js")</script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="container bar"><a class="brand" href="index.html" aria-label="Yclone home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#000"/><g fill="none" stroke-width="11" stroke-miterlimit="10"><path d="M19 14l15 26 15-26M34 40v18" stroke="#1530FF" transform="translate(4 3)"/><path d="M19 14l15 26 15-26M34 40v18" stroke="#F2EEE6"/></g></svg><span>YCLONE</span></a>
+<button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" type="button">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="portfolio.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="blog.html" aria-current=page>Journal</a></li></ul><a class="btn solid" href="contact.html">Start a Project<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav></div></header><main id="main">
+<!-- Navigation -->
 
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Yclone | Graphic Design Studio" />
-<meta name="twitter:description" content="Visual Stories, Masterfully Crafted — brand identity, social media, digital art." />
-<meta name="twitter:image" content="https://yclonecom-web.github.io/yclone-designs/assets/images/meta-2.png" />
-    <link rel="stylesheet" href="css/blog.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="index.html" class="logo">YCLONE</a>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="portfolio.html">Portfolio</a></li>
-                <li><a href="blog.html" class="active">Blog</a></li>
-                <li><a href="contact.html" class="btn-outline">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+<!-- Blog Hero -->
+<header class="page-hero">
+<div class="container">
+<span class="hero-tag">Design Insights</span>
+<h1 class="hero-title">Thoughts on <span class="accent">Design</span> &amp; Culture</h1>
+<p class="hero-subtitle">Tutorials, industry trends, and deep dives into the creative process.</p>
+</div>
+</header>
+<!-- Blog Content -->
+<section class="blog-section">
+<div class="container">
+<div class="blog-layout">
+<!-- Main Content -->
+<div class="blog-main">
+<!-- Featured Post (Static for prominence) -->
 
-    <!-- Blog Hero -->
-    <header class="blog-hero">
-        <div class="container">
-            <span class="hero-tag">Design Insights</span>
-            <h1 class="hero-title">Thoughts on <span class="accent">Design</span> & Culture</h1>
-            <p class="hero-subtitle">Tutorials, industry trends, and deep dives into the creative process.</p>
-        </div>
-    </header>
-
-    <!-- Blog Content -->
-    <section class="blog-section">
-        <div class="container">
-            <div class="blog-layout">
-                
-                <!-- Main Content -->
-                <main class="blog-main">
-                    <!-- Featured Post (Static for prominence) -->
-                    <article class="featured-post">
-                        <div class="featured-image">
-                            <img src="assets/images/blog/featured.jpg" alt="Minimalism in 2024" onerror="this.src='https://via.placeholder.com/800x400/2563eb/ffffff?text=Featured+Post'">
-                            <span class="category-badge">Design Trends</span>
+<!-- Dynamic Posts Container -->
+<div class="posts-grid" id="posts-container">
+<!-- Posts will be injected here by JS -->
+<div class="loading-state">
+ Loading articles...
                         </div>
-                        <div class="featured-content">
-                            <div class="post-meta">
-                                <span><i class="far fa-calendar"></i> January 15, 2026</span>
-                                <span><i class="far fa-clock"></i> 5 min read</span>
-                            </div>
-                            <h2>The Evolution of Minimalism in Modern Graphic Design</h2>
-                            <p>How minimal design principles are shaping user experiences and brand identities in 2024. It's no longer just about less is more—it's about clarity and purpose.</p>
-                            <a href="blog-post.html" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
+</div>
+<!-- Pagination -->
+<div class="pagination">
+<!-- Pagination injected by JS -->
+</div>
+</div>
+<!-- Sidebar -->
+<aside class="blog-sidebar">
+<!-- Search Widget -->
+<div class="sidebar-widget">
+<h3 class="widget-title">Search</h3>
+<div class="search-box">
+<input id="search-input" placeholder="Search articles..." type="text"/>
+<button id="search-btn"></button>
+</div>
+</div>
+<!-- Categories Widget -->
+<div class="sidebar-widget">
+<h3 class="widget-title">Categories</h3>
+<ul class="categories-list">
+<li><button class="category-btn active" data-category="all">All Articles</button></li>
+<li><button class="category-btn" data-category="trends">Design Trends</button></li>
+<li><button class="category-btn" data-category="typography">Typography</button></li>
+<li><button class="category-btn" data-category="branding">Branding</button></li>
+<li><button class="category-btn" data-category="tutorials">Tutorials</button></li>
+<li><button class="category-btn" data-category="business">Business</button></li>
+</ul>
+</div>
+<!-- Newsletter Widget -->
 
-                    <!-- Dynamic Posts Container -->
-                    <div id="posts-container" class="posts-grid">
-                        <!-- Posts will be injected here by JS -->
-                        <div class="loading-state">
-                            <i class="fas fa-circle-notch fa-spin"></i> Loading articles...
-                        </div>
-                    </div>
+<!-- Tags Widget -->
 
-                    <!-- Pagination -->
-                    <div class="pagination">
-                        <!-- Pagination injected by JS -->
-                    </div>
-                </main>
+</aside>
+</div>
+</div>
+</section><section class="news-band"><div class="container"><div class="sidebar-widget" style="display:block">
+<h3 class="widget-title">Join the Newsletter</h3>
+<p>Get the latest design resources delivered to your inbox weekly.</p>
+<form id="sidebar-newsletter">
+<input placeholder="Your email address" required="" type="email"/>
+<button class="btn-primary" type="submit">Subscribe</button>
+</form>
+</div></div></section>
+<!-- Footer -->
 
-                <!-- Sidebar -->
-                <aside class="blog-sidebar">
-                    <!-- Search Widget -->
-                    <div class="sidebar-widget">
-                        <h3 class="widget-title">Search</h3>
-                        <div class="search-box">
-                            <input type="text" id="search-input" placeholder="Search articles...">
-                            <button id="search-btn"><i class="fas fa-search"></i></button>
-                        </div>
-                    </div>
 
-                    <!-- Categories Widget -->
-                    <div class="sidebar-widget">
-                        <h3 class="widget-title">Categories</h3>
-                        <ul class="categories-list">
-                            <li><button class="category-btn active" data-category="all">All Articles</button></li>
-                            <li><button class="category-btn" data-category="trends">Design Trends</button></li>
-                            <li><button class="category-btn" data-category="typography">Typography</button></li>
-                            <li><button class="category-btn" data-category="branding">Branding</button></li>
-                            <li><button class="category-btn" data-category="tutorials">Tutorials</button></li>
-                            <li><button class="category-btn" data-category="business">Business</button></li>
-                        </ul>
-                    </div>
-
-                    <!-- Newsletter Widget -->
-                    <div class="sidebar-widget newsletter-widget">
-                        <h3 class="widget-title">Join the Newsletter</h3>
-                        <p>Get the latest design resources delivered to your inbox weekly.</p>
-                        <form id="sidebar-newsletter">
-                            <input type="email" placeholder="Your email address" required>
-                            <button type="submit" class="btn-primary">Subscribe</button>
-                        </form>
-                    </div>
-
-                    <!-- Tags Widget -->
-                    <div class="sidebar-widget">
-                        <h3 class="widget-title">Popular Tags</h3>
-                        <div class="tags-cloud">
-                            <a href="#" class="tag">#uiux</a>
-                            <a href="#" class="tag">#minimalism</a>
-                            <a href="#" class="tag">#color</a>
-                            <a href="#" class="tag">#freelance</a>
-                            <a href="#" class="tag">#tools</a>
-                            <a href="#" class="tag">#inspiration</a>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>YCLONE</h3>
-                    <p>Visual Stories, Masterfully Crafted</p>
-                </div>
-                <div class="footer-links">
-                    <a href="index.html">Home</a>
-                    <a href="services.html">Services</a>
-                    <a href="portfolio.html">Portfolio</a>
-                    <a href="contact.html">Contact</a>
-                </div>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/nti-isaac-aa5632368?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/yclone_designs?igsh=MWl3amVyYmVyMHYyaA=="><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.facebook.com/profile.php?id=61571324127681"><i class="fab fa-facebook"></i></a>
-                    
-                </div>
-            </div>
-            <p class="copyright">&copy; 2026 Yclone by Nti Isaac Kwasi. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script type="module" src="js/blog.js"></script>
-</body>
-</html>
+</main><footer class="site-footer"><div class="container"><h2>Have an idea?</h2><a class="btn" href="contact.html">Start a Project<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<div class="foot-cols"><div><h3>Studio</h3><a href="portfolio.html">Work</a><a href="services.html">Services</a><a href="about.html">About</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a></div>
+<div><h3>Elsewhere</h3><a href="https://www.instagram.com/yclone_designs" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/nti-isaac-aa5632368" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61571324127681" target="_blank" rel="noopener">Facebook</a><a href="https://www.behance.net/ntiisaackwasi" target="_blank" rel="noopener">Behance</a></div>
+<div><h3>Say hello</h3><a href="mailto:ntiisaackwasi30@gmail.com">ntiisaackwasi30@gmail.com</a><a href="https://wa.me/233505726505" target="_blank" rel="noopener">WhatsApp +233 50 572 6505</a><span>Accra, Ghana. Remote worldwide.</span></div></div>
+<div class="foot-base"><span>&copy; <span id="year">2026</span> Yclone by Nti Isaac Kwasi. All rights reserved.</span><a href="#main">Back to top</a></div></div></footer><script src="js/site.js" defer></script><script type="module" src="js/blog.js"></script><script src="js/fx.js" defer></script><script type="module" src="js/content.js"></script></body></html>
