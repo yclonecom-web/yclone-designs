@@ -17,7 +17,7 @@
   function tick(){
     var y=scrollY;vel+=((y-last)-vel)*.18;last=y;
     art.style.setProperty('--hp',clamp(y/(innerHeight*.9),0,1).toFixed(3));art.style.setProperty('--px',px.toFixed(3));art.style.setProperty('--py',py.toFixed(3));
-    var p=prog(reel);track.style.transform='translate3d('+(-p*dist).toFixed(1)+'px,0,0)';reel.style.setProperty('--v',clamp(vel*.3,-14,14).toFixed(2)+'deg');
+    var p=prog(reel);track.style.transform='translate3d('+(-p*dist).toFixed(1)+'px,0,0)';
     var t=prog(stack)*svcs.length;
     svcs.forEach(function(s,i){s.style.setProperty('--a',(i?clamp((t-i+.55)/.55,0,1):1).toFixed(3))});
     var n=ws.length,q=prog(proof)/.8;

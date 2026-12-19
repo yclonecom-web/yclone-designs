@@ -8,7 +8,7 @@ function draw() {
   const q = search.value.toLowerCase().trim();
   current = all.filter(p => (cat === 'All' || p.category === cat) && (!q || `${p.title} ${p.category} ${p.year}`.toLowerCase().includes(q)));
   count.textContent = `${current.length} ${current.length === 1 ? 'project' : 'projects'}`;
-  grid.innerHTML = current.length ? current.map((p, i) => `<li class="card reveal"><div class="shot">${imgTag(p.cover, p.title + ' preview', i < 3)}</div>
+  grid.innerHTML = current.length ? current.map((p, i) => `<li class="card reveal sz-${p.size}"><div class="shot">${imgTag(p.cover, p.title + ' preview', i < 3)}</div>
     <div class="meta"><div><h3><button type="button" data-i="${i}" aria-haspopup="dialog">${esc(p.title)}</button></h3><span class="cat">${esc(p.category)}</span></div><span class="cat">${esc(p.year)}</span></div></li>`).join('')
     : '<li class="empty" style="grid-column:1/-1">No matching projects. Try another search or category.</li>';
   window.observeReveals && window.observeReveals(grid);

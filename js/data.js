@@ -31,7 +31,7 @@ export const getProjects = () => cached('portfolio', async () => {
   const s = await getDocs(collection(db, 'portfolio')), a = [];
   s.forEach(d => { const x = d.data(); if (x.published === false) return; const media = mediaOf(x), t = ts(x.createdAt);
     a.push({ id: d.id, title: x.ProjectName || x.title || 'Untitled', category: x.category || 'Design', year: t ? new Date(t).getFullYear() : new Date().getFullYear(),
-      desc: x.description || x.excerpt || 'Full case study details coming soon.', link: x.projectLink || '', cta: x.cta || 'View project', featured: !!x.featured, order: num(x.order), ts: t, cover: coverOf(media), media }); });
+      desc: x.description || x.excerpt || 'Full case study details coming soon.', link: x.projectLink || '', cta: x.cta || 'View project', featured: !!x.featured, size: ['square','landscape','tall','wide'].includes(x.size) ? x.size : 'standard', order: num(x.order), ts: t, cover: coverOf(media), media }); });
   return a.sort((p, q) => p.order - q.order || q.ts - p.ts);
 });
 export const getPosts = () => cached('blog', async () => {
