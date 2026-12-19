@@ -1,4 +1,6 @@
-import { db, collection, getDocs, query, orderBy, where } from './firebase.js';
+import { db, collection, addDoc, Timestamp } from './firebase.js';
+import { getPosts } from './data.js';
+import { esc, imgTag } from './media.js';
 
 /**
  * Blog Page Functionality
@@ -27,6 +29,9 @@ class BlogManager {
         this.setupMobileMenu();
         this.setupEventListeners();
 
+        const qp = new URLSearchParams(location.search);
+        if (qp.get('search')) { this.searchQuery = qp.get('search').toLowerCase(); const si = document.getElementById('search-input'); if (si) si.value = qp.get('search'); }
+        if (qp.get('category')) { this.currentCategory = qp.get('category'); document.querySelectorAll('.category-btn').forEach(x => x.classList.toggle('active', x.dataset.category === this.currentCategory)); }
         // 2. Load Data from Firebase
         await this.loadBlogData();
     }
@@ -41,39 +46,10 @@ class BlogManager {
         this.container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin fa-2x"></i><p>Loading articles...</p></div>';
 
         try {
-            // Fetch published posts
-            const q = query(
-                collection(db, 'blog'),
-                where("published", "==", true)
-                // orderBy("createdAt", "desc") 
-            );
-
-            const snapshot = await getDocs(q);
-
-            if (snapshot.empty) {
-                this.container.innerHTML = '<div style="grid-column: 1/-1; text-align: center;">No articles found.</div>';
-                return;
-            }
-
-            // Map Firestore docs to our app structure
-            this.posts = [];
-            snapshot.forEach(doc => {
-                const data = doc.data();
-                this.posts.push({
-                    id: doc.id,
-                    title: data.title,
-                    category: data.category ? data.category.toLowerCase() : 'uncategorized',
-                    excerpt: data.excerpt || '',
-                    content: data.content || '',
-                    date: data.createdAt ? new Date(data.createdAt.seconds * 1000).toLocaleDateString() : 'Recent',
-                    image: data.imageImageUrl || '', // Uses the URL field
-                    readTime: '5 min read', // Static or calc based on word count
-                    comments: 0 // Placeholder or separate collection
-                });
-            });
-
-            // Sort manually if index is missing/failed (Newest first)
-            this.posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+            const list = await getPosts();
+            if (!list.length) { this.container.innerHTML = '<div style="grid-column: 1/-1; text-align: center;">No articles found.</div>'; return; }
+            this.posts = list.map(p => ({ id: p.id, title: p.title, category: p.category.toLowerCase(), excerpt: p.excerpt, content: p.content,
+                date: p.ts ? new Date(p.ts).toLocaleDateString() : 'Recent', cover: p.cover, readTime: '5 min read', comments: 0, ts: p.ts }));
 
             // Initial Filter & Render
             this.filterPosts();
@@ -189,21 +165,17 @@ class BlogManager {
             const card = document.createElement('article');
             card.className = 'blog-card';
             
-            // Image Fallback
-            const imgUrl = post.image || 'assets/images/placeholder.jpg';
-            const placeholder = `https://via.placeholder.com/600x400/f1f5f9/94a3b8?text=${encodeURIComponent(post.title)}`;
-
             card.innerHTML = `
                 <div class="card-image">
-                    <img src="${imgUrl}" alt="${post.title}" onerror="this.src='${placeholder}'">
+                    ${imgTag(post.cover, post.title)}
                 </div>
                 <div class="card-content">
                     <div class="post-meta">
                         <span><i class="far fa-calendar"></i> ${post.date}</span>
                         <span><i class="far fa-folder"></i> ${this.capitalize(post.category)}</span>
                     </div>
-                    <h3><a href="blog-post.html?id=${post.id}">${post.title}</a></h3>
-                    <p>${post.excerpt}</p>
+                    <h3><a href="blog-post.html?id=${esc(post.id)}">${esc(post.title)}</a></h3>
+                    <p>${esc(post.excerpt)}</p>
                     <div class="card-footer">
                         <a href="blog-post.html?id=${post.id}" class="read-more">Read Article</a>
                     </div>
@@ -244,13 +216,11 @@ class BlogManager {
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
         btn.disabled = true;
 
-        // Simulate API call
-        setTimeout(() => {
-            this.showNotification('Subscribed successfully!', 'success');
-            form.reset();
-            btn.textContent = originalText;
-            btn.disabled = false;
-        }, 1500);
+        const email = form.querySelector('input[type=email]').value.trim();
+        addDoc(collection(db, 'subscribers'), { email, createdAt: Timestamp.now() })
+            .then(() => { this.showNotification('Subscribed successfully!', 'success'); form.reset(); })
+            .catch(() => this.showNotification('Could not subscribe right now. Please try again later.', 'error'))
+            .finally(() => { btn.textContent = originalText; btn.disabled = false; });
     }
 
     showNotification(message, type = 'info') {

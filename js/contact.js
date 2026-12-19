@@ -1,3 +1,4 @@
+import { db, collection, addDoc, Timestamp } from './firebase.js';
 /**
  * Contact Page Functionality
  * Handles interactions, validation, file handling, and submission
@@ -26,6 +27,7 @@ class ContactManager {
         this.setupFileUpload();
         this.setupRealTimeValidation();
         this.setupMobileMenu();
+        const pre = new URLSearchParams(location.search).get('service'); const sel = document.getElementById('service'); if (pre && sel && [...sel.options].some(o => o.value === pre)) sel.value = pre;
     }
 
     /* ===========================
@@ -203,7 +205,7 @@ class ContactManager {
         let message = '';
 
         // Clear previous error
-        field.classList.remove('invalid');
+        field.classList.remove('invalid'); field.removeAttribute('aria-invalid');
         const existingError = field.parentElement.querySelector('.field-error');
         if (existingError) existingError.remove();
 
@@ -222,9 +224,9 @@ class ContactManager {
         }
 
         if (!isValid) {
-            field.classList.add('invalid');
+            field.classList.add('invalid'); field.setAttribute('aria-invalid', 'true');
             const errorDiv = document.createElement('div');
-            errorDiv.className = 'field-error';
+            errorDiv.className = 'field-error'; errorDiv.setAttribute('role', 'alert');
             errorDiv.textContent = message;
             field.parentElement.appendChild(errorDiv);
         }
@@ -258,17 +260,17 @@ class ContactManager {
 
         try {
             // 3. Simulate API Request
-            await new Promise(resolve => setTimeout(resolve, 2000));
+            const f = Object.fromEntries(new FormData(this.form)); delete f.file; await addDoc(collection(db, 'inquiries'), { ...f, newsletter: !!f.newsletter, status: 'new', createdAt: Timestamp.now() });
             
             // 4. Success handling
             this.showModal();
             this.form.reset();
             // Clear files
             document.querySelectorAll('.file-preview').forEach(el => el.remove());
-            document.querySelector('.upload-placeholder').style.display = 'block';
+            
 
         } catch (error) {
-            this.showNotification('Failed to send message. Please try again.', 'error');
+            this.showNotification('Could not send online. Please email ntiisaackwasi30@gmail.com or WhatsApp +233 50 572 6505.', 'error');
         } finally {
             // 5. Restore Button
             btn.disabled = false;
