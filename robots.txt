@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yclone-designs.vercel.app/sitemap.xml
