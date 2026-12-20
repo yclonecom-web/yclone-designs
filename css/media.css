@@ -31,3 +31,14 @@ img.is-missing{object-fit:contain}
 .portfolio-grid>li.sz-wide{grid-column:1/-1}.portfolio-grid>li.sz-wide .shot{aspect-ratio:21/9}
 @media(max-width:60rem){.portfolio-grid>li.sz-landscape{grid-column:1/-1}}
 @media(max-width:40rem){.portfolio-grid>li[class*=sz-]{grid-column:1/-1}.portfolio-grid>li.sz-wide .shot{aspect-ratio:16/10}}
+
+/* Ask a question (project preview) */
+.preview .ask{margin-top:.4rem}.preview .ask form{display:grid;gap:.5rem;margin-top:.8rem}.preview .ask form[hidden]{display:none}.preview .ask label{font-weight:600;font-size:.9rem;margin:0}.preview .ask textarea{min-height:90px}
+.preview .ask p{margin:0;font-size:.95rem}.preview .ask .ok{color:#0a6b2d}.preview .ask .err{color:#b3112b}.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+/* journal card sizes (set per post in admin) */
+.posts-grid{grid-auto-flow:dense;align-items:start}
+.blog-card.sz-square .card-image{aspect-ratio:1}.blog-card.sz-tall .card-image{aspect-ratio:3/4}.blog-card.sz-landscape .card-image{aspect-ratio:16/9}
+.blog-card.sz-wide{grid-column:1/-1}.blog-card.sz-wide .card-image{aspect-ratio:21/9}
+@media(min-width:52rem){.blog-card.sz-landscape{grid-column:span 2}}
+.posts-grid>.blog-card:first-child{grid-column:1/-1}.posts-grid>.blog-card:first-child .card-image{aspect-ratio:16/10}
+@media(max-width:40rem){.blog-card.sz-wide .card-image{aspect-ratio:16/10}}
