@@ -7,7 +7,12 @@
     <link rel="stylesheet" href="../css/admin.css">
     <link rel="stylesheet" href="../css/admin-portfolio.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
+<style>
+.tools{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.tools button{padding:5px 9px;border:1px solid #ccc;background:#f7f7f7;border-radius:4px;cursor:pointer;font-size:.85rem}.tools button:hover{background:#e9edff}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.sizes label{position:relative;cursor:pointer;text-align:center;font-size:.75rem}.sizes input{position:absolute;opacity:0}.sizes .t{width:74px;height:74px;display:grid;place-items:center;border:2px solid #ddd;border-radius:6px;background:#fafafa}.sizes .t i{display:block;background:#bbb;border-radius:2px}
+.sizes input:checked+.t{border-color:#1530ff;background:#eef1ff}.sizes input:checked+.t i{background:#1530ff}.sizes input:focus-visible+.t{outline:3px solid #1530ff}
+#preview-box{display:none;border:1px solid #ddd;padding:12px;max-height:300px;overflow:auto;background:#fff;margin-bottom:10px}#preview-box img{max-width:100%}.hint{font-size:.85rem;color:#666}
+</style></head>
 <body>
     <div class="admin-container">
         <aside class="sidebar">
@@ -35,7 +40,7 @@
 
     <!-- Modal -->
     <div class="modal-overlay" id="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center;">
-        <div class="project-modal" style="background:white; width:90%; max-width:700px; padding:20px; border-radius:8px; max-height:90vh; overflow-y:auto;">
+        <div class="project-modal" style="background:white; width:90%; max-width:860px; padding:20px; border-radius:8px; max-height:90vh; overflow-y:auto;">
             <h2 id="modal-title">Add Blog Post</h2>
             <form id="post-form">
                 <input type="hidden" id="doc-id">
@@ -47,12 +52,28 @@
 
                 <div class="form-group">
                     <label>Category</label>
-                    <input type="text" id="category" class="form-control" placeholder="Design, Strategy..." style="width:100%; padding:8px; margin-bottom:10px;">
+                    <input type="text" id="category" list="cat-list" class="form-control" placeholder="Design, Strategy..." style="width:100%; padding:8px; margin-bottom:10px;">
                 </div>
 
+                <datalist id="cat-list"></datalist>
+                <div class="form-group">
+                    <label>Publish date <span class="hint">(editing a post keeps its date unless you change it here)</span></label>
+                    <input type="date" id="postDate" class="form-control" style="padding:8px; margin-bottom:10px;">
+                </div>
+                <div class="form-group">
+                    <label>Card size on the Journal page</label>
+                    <div class="sizes" id="sizes">
+                        <label><input type="radio" name="size" value="standard" checked><span class="t"><i style="width:32px;height:40px"></i></span>Standard</label>
+                        <label><input type="radio" name="size" value="square"><span class="t"><i style="width:38px;height:38px"></i></span>Square</label>
+                        <label><input type="radio" name="size" value="landscape"><span class="t"><i style="width:56px;height:32px"></i></span>Landscape</label>
+                        <label><input type="radio" name="size" value="tall"><span class="t"><i style="width:28px;height:52px"></i></span>Tall</label>
+                        <label><input type="radio" name="size" value="wide"><span class="t"><i style="width:64px;height:26px"></i></span>Banner</label>
+                    </div>
+                </div>
                 <div class="form-group">
                     <label>Image URL</label>
                     <input type="url" id="imageImageUrl" class="form-control" placeholder="https://..." required style="width:100%; padding:8px; margin-bottom:10px;">
+                    <img id="cover-preview" alt="" style="display:none;max-width:100%;max-height:140px;margin-bottom:10px;border-radius:4px">
                 </div>
 
                 <div class="form-group">
@@ -62,8 +83,24 @@
 
                 <div class="form-group">
                     <label>Content</label>
-                    <textarea id="content" class="form-control" rows="6" style="width:100%; padding:8px; margin-bottom:10px;"></textarea>
+                    <div class="tools" id="tools">
+                        <button type="button" data-t="b"><b>B</b></button><button type="button" data-t="i"><i>I</i></button>
+                        <button type="button" data-t="h2">H2</button><button type="button" data-t="h3">H3</button>
+                        <button type="button" data-t="quote">Quote</button><button type="button" data-t="ul">Bullets</button><button type="button" data-t="ol">Numbers</button>
+                        <button type="button" data-t="link">Link</button><button type="button" data-t="img">Image</button><button type="button" data-t="hr">Divider</button>
+                        <button type="button" id="preview-btn" style="margin-left:auto">Preview</button>
+                    </div>
+                    <div id="preview-box"></div>
+                    <textarea id="content" class="form-control" rows="12" style="width:100%; padding:8px; margin-bottom:4px;"></textarea>
+                    <span class="hint" id="word-count"></span> <span class="hint">Leave a blank line between paragraphs. Select text, then use a button above.</span>
                 </div>
+                <fieldset style="border:1px solid #ddd; padding:10px 12px; margin:0 0 15px;">
+                    <legend style="font-weight:600; padding:0 6px;">Extra media (shown under the article)</legend>
+                    <p class="hint" style="margin:0 0 8px;">One link per line. Optional caption after a bar: <code>https://link | Caption</code>. Drive files must be shared as "Anyone with the link: Viewer".</p>
+                    <div class="form-group"><label for="mediaImages">More images</label><textarea id="mediaImages" class="form-control" rows="2" style="width:100%;padding:8px"></textarea></div>
+                    <div class="form-group"><label for="mediaVideos">Videos (YouTube or Vimeo)</label><textarea id="mediaVideos" class="form-control" rows="2" style="width:100%;padding:8px"></textarea></div>
+                    <div class="form-group" style="margin-bottom:0"><label for="mediaDocs">Documents (PDF, Drive)</label><textarea id="mediaDocs" class="form-control" rows="2" style="width:100%;padding:8px"></textarea></div>
+                </fieldset>
 
                 <div class="form-check" style="margin-bottom:15px;">
                     <input type="checkbox" id="published" checked> <label for="published">Published</label>
@@ -83,6 +120,26 @@
         const container = document.getElementById('posts-container');
         const modal = document.getElementById('modal-overlay');
         const form = document.getElementById('post-form');
+        const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const cats = new Set(['Design Trends', 'Typography', 'Branding', 'Tutorials', 'Business']); let loadedDate = '';
+        const toLines = v => (Array.isArray(v) ? v : v ? [v] : []).flatMap(i => typeof i === 'string' ? i.split(/\s+/).filter(Boolean) : [i]).map(i => typeof i === 'string' ? i : (i.caption ? `${i.url} | ${i.caption}` : i.url)).join('\n');
+        const fromLines = id => $(id).value.split('\n').map(s => s.trim()).filter(Boolean).map(s => { const [u, ...c] = s.split('|'), url = u.trim(), cap = c.join('|').trim(); return cap ? { url, caption: cap } : url; });
+        const bad = a => a.map(i => typeof i === 'string' ? i : i.url).find(u => !/^https?:\/\//i.test(u));
+        const iso = d => d.toISOString().slice(0, 10);
+        const BLOCK = /^<(p|h[1-6]|ul|ol|blockquote|div|figure|img|hr|table|iframe|section)\b/i;
+        const autoP = t => t.trim().split(/\n{2,}/).map(c => c.trim()).filter(Boolean).map(c => BLOCK.test(c) ? c : '<p>' + c.replace(/\n/g, '<br>') + '</p>').join('\n\n');
+        const clean = html => { const d = new DOMParser().parseFromString(html, 'text/html'); d.querySelectorAll('script,style,object,embed').forEach(n => n.remove()); d.querySelectorAll('*').forEach(n => [...n.attributes].forEach(x => { if (/^on/i.test(x.name) || /^\s*javascript:/i.test(x.value)) n.removeAttribute(x.name); })); return d.body.innerHTML; };
+        const ta = $('content'), wc = () => { const n = ta.value.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length; $('word-count').textContent = n + ' words, about ' + Math.max(1, Math.round(n / 220)) + ' min read.'; };
+        const wrap = (o, c) => { const s = ta.selectionStart, e = ta.selectionEnd, sel = ta.value.slice(s, e) || 'text'; ta.value = ta.value.slice(0, s) + o + sel + c + ta.value.slice(e); ta.focus(); ta.setSelectionRange(s + o.length, s + o.length + sel.length); wc(); };
+        const list = tag => { const s = ta.selectionStart, e = ta.selectionEnd, sel = ta.value.slice(s, e) || 'Item one\nItem two'; wrap(`<${tag}>\n` + sel.split('\n').filter(Boolean).map(l => '  <li>' + l + '</li>').join('\n') + `\n</${tag}>`, ''); };
+        $('tools').addEventListener('click', e => { const t = e.target.closest('button[data-t]')?.dataset.t; if (!t) return;
+            if (t === 'b') wrap('<strong>', '</strong>'); else if (t === 'i') wrap('<em>', '</em>'); else if (t === 'h2') wrap('<h2>', '</h2>'); else if (t === 'h3') wrap('<h3>', '</h3>'); else if (t === 'quote') wrap('<blockquote>', '</blockquote>');
+            else if (t === 'ul' || t === 'ol') list(t); else if (t === 'hr') wrap('\n<hr>\n', '');
+            else { const u = prompt(t === 'link' ? 'Link address (https://...)' : 'Image address (https://...)'); if (!u) return; if (!/^https?:\/\//i.test(u)) { alert('Addresses must start with https://'); return; }
+                if (t === 'link') wrap(`<a href="${esc(u)}" target="_blank" rel="noopener">`, '</a>'); else { const alt = prompt('Describe the image (for accessibility)') || ''; wrap(`\n<img src="${esc(u)}" alt="${esc(alt)}">\n`, ''); } } });
+        $('preview-btn').addEventListener('click', e => { const box = $('preview-box'), on = box.style.display !== 'block'; box.style.display = on ? 'block' : 'none'; ta.style.display = on ? 'none' : ''; e.target.textContent = on ? 'Back to editing' : 'Preview'; if (on) box.innerHTML = clean(autoP(ta.value)); });
+        ta.addEventListener('input', wc);
+        $('imageImageUrl').addEventListener('input', e => { const im = $('cover-preview'); im.src = e.target.value; im.style.display = /^https?:/i.test(e.target.value) ? 'block' : 'none'; });
 
         // Load Posts
         async function loadPosts() {
@@ -98,13 +155,13 @@
                 }
 
                 snapshot.forEach(doc => {
-                    const data = doc.data();
+                    const data = doc.data(); if (data.category) cats.add(data.category);
                     const card = document.createElement('div');
                     card.className = 'project-card';
                     card.style.cssText = "background:white; border:1px solid #ddd; border-radius:8px; padding:15px; margin-bottom:15px;";
                     card.innerHTML = `
-                        <h3>${data.title}</h3>
-                        <p style="color:#666; font-size:0.9rem;">${data.category || 'Uncategorized'}</p>
+                        <h3>${esc(data.title)} ${data.published === false ? '<span style="font-size:.7rem;background:#eee;padding:2px 6px;border-radius:4px;vertical-align:middle">Draft</span>' : ''}</h3>
+                        <p style="color:#666; font-size:0.9rem;">${esc(data.category || 'Uncategorized')} &middot; ${data.size || 'standard'}</p>
                         <div style="margin-top:10px;">
                             <button class="btn-edit" data-id="${doc.id}" style="margin-right:5px;">Edit</button>
                             <button class="btn-delete" data-id="${doc.id}" style="color:red;">Delete</button>
@@ -113,6 +170,7 @@
                     container.appendChild(card);
                 });
 
+                $('cat-list').innerHTML = [...cats].map(c => `<option value="${esc(c)}">`).join('');
                 document.querySelectorAll('.btn-delete').forEach(btn => btn.addEventListener('click', () => deletePost(btn.dataset.id)));
                 document.querySelectorAll('.btn-edit').forEach(btn => btn.addEventListener('click', () => editPost(btn.dataset.id)));
 
@@ -123,7 +181,8 @@
 
         // Modal Controls
         document.getElementById('add-post-btn').addEventListener('click', () => {
-            form.reset();
+            document.getElementById('modal-title').textContent = 'Add Blog Post';
+            form.reset(); loadedDate = ''; $('postDate').value = iso(new Date()); $('cover-preview').style.display = 'none'; $('preview-box').style.display = 'none'; ta.style.display = ''; wc();
             document.getElementById('doc-id').value = '';
             modal.style.display = 'flex';
         });
@@ -133,15 +192,20 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             const id = document.getElementById('doc-id').value;
+            const media = fromLines('mediaImages'), videoUrl = fromLines('mediaVideos'), docUrl = fromLines('mediaDocs'), badLink = bad([...media, ...videoUrl, ...docUrl]);
+            if (badLink) { alert('Each media line must start with https://. Check: ' + badLink); return; }
             const data = {
                 title: document.getElementById('title').value,
                 category: document.getElementById('category').value,
                 imageImageUrl: document.getElementById('imageImageUrl').value,
                 excerpt: document.getElementById('excerpt').value,
-                content: document.getElementById('content').value,
+                content: autoP(ta.value),
                 published: document.getElementById('published').checked,
-                createdAt: Timestamp.now()
+                size: document.querySelector('input[name=size]:checked').value,
+                media, videoUrl, docUrl
             };
+            const pd = $('postDate').value, when = pd ? Timestamp.fromDate(new Date(pd + 'T12:00:00')) : Timestamp.now();
+            if (!id) data.createdAt = when; else if (pd && pd !== loadedDate) data.createdAt = when;
 
             if(id) {
                 await updateDoc(doc(db, 'blog', id), data);
@@ -165,13 +229,17 @@
             const snap = await getDoc(doc(db, 'blog', id));
             if(snap.exists()) {
                 const data = snap.data();
-                document.getElementById('doc-id').value = id;
-                document.getElementById('title').value = data.title;
-                document.getElementById('category').value = data.category;
-                document.getElementById('imageImageUrl').value = data.imageImageUrl;
-                document.getElementById('excerpt').value = data.excerpt;
-                document.getElementById('content').value = data.content;
-                document.getElementById('published').checked = data.published;
+                document.getElementById('doc-id').value = id; document.getElementById('modal-title').textContent = 'Edit Blog Post';
+                document.getElementById('title').value = data.title || '';
+                document.getElementById('category').value = data.category || '';
+                document.getElementById('imageImageUrl').value = data.imageImageUrl || '';
+                document.getElementById('excerpt').value = data.excerpt || '';
+                document.getElementById('content').value = data.content || '';
+                document.getElementById('published').checked = data.published !== false;
+                (document.querySelector(`input[name=size][value="${data.size || 'standard'}"]`) || document.querySelector('input[name=size]')).checked = true;
+                loadedDate = data.createdAt && data.createdAt.seconds ? iso(new Date(data.createdAt.seconds * 1000)) : ''; $('postDate').value = loadedDate;
+                $('mediaImages').value = toLines(data.media); $('mediaVideos').value = toLines(data.videoUrl || data.videos); $('mediaDocs').value = toLines(data.docUrl || data.docs);
+                const cp = $('cover-preview'); cp.src = data.imageImageUrl || ''; cp.style.display = data.imageImageUrl ? 'block' : 'none'; $('preview-box').style.display = 'none'; ta.style.display = ''; wc();
                 modal.style.display = 'flex';
             }
         }
