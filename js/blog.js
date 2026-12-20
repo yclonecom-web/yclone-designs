@@ -49,7 +49,7 @@ class BlogManager {
             const list = await getPosts();
             if (!list.length) { this.container.innerHTML = '<div style="grid-column: 1/-1; text-align: center;">No articles found.</div>'; return; }
             this.posts = list.map(p => ({ id: p.id, title: p.title, category: p.category.toLowerCase(), excerpt: p.excerpt, content: p.content,
-                date: p.ts ? new Date(p.ts).toLocaleDateString() : 'Recent', cover: p.cover, readTime: '5 min read', comments: 0, ts: p.ts }));
+                date: p.ts ? new Date(p.ts).toLocaleDateString() : 'Recent', cover: p.cover, size: p.size, readTime: '5 min read', comments: 0, ts: p.ts }));
 
             // Initial Filter & Render
             this.filterPosts();
@@ -163,7 +163,7 @@ class BlogManager {
 
         displayPosts.forEach(post => {
             const card = document.createElement('article');
-            card.className = 'blog-card';
+            card.className = 'blog-card sz-' + (post.size || 'standard');
             
             card.innerHTML = `
                 <div class="card-image">

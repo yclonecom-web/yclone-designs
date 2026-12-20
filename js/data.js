@@ -37,7 +37,7 @@ export const getProjects = () => cached('portfolio', async () => {
 export const getPosts = () => cached('blog', async () => {
   const s = await getDocs(collection(db, 'blog')), a = [];
   s.forEach(d => { const x = d.data(); if (x.published === false) return; const media = mediaOf(x);
-    a.push({ id: d.id, title: x.title || 'Untitled', category: x.category || 'uncategorized', excerpt: x.excerpt || '', content: x.content || '', ts: ts(x.createdAt), cover: coverOf(media), media }); });
+    a.push({ id: d.id, title: x.title || 'Untitled', category: x.category || 'uncategorized', excerpt: x.excerpt || '', content: x.content || '', ts: ts(x.createdAt), cover: coverOf(media), media, size: ['square','landscape','tall','wide'].includes(x.size) ? x.size : 'standard' }); });
   return a.sort((p, q) => q.ts - p.ts);
 });
 export const getPost = async id => (await getPosts()).find(p => p.id === id) || null;

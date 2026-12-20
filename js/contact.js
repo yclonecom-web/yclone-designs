@@ -1,4 +1,5 @@
 import { db, collection, addDoc, Timestamp } from './firebase.js';
+import { sendToSheet } from './sheet.js';
 /**
  * Contact Page Functionality
  * Handles interactions, validation, file handling, and submission
@@ -260,7 +261,12 @@ class ContactManager {
 
         try {
             // 3. Simulate API Request
-            const f = Object.fromEntries(new FormData(this.form)); delete f.file; await addDoc(collection(db, 'inquiries'), { ...f, newsletter: !!f.newsletter, status: 'new', createdAt: Timestamp.now() });
+            const f = Object.fromEntries(new FormData(this.form)); delete f.file;
+            ['service', 'budget', 'timeline'].forEach(k => { const s = this.form.elements[k]; if (s && s.selectedIndex > 0) f[k] = s.selectedOptions[0].text; });
+            f.newsletter = f.newsletter ? 'Yes' : 'No';
+            // Google Sheet is the main inbox; Firestore keeps a backup copy. Success if either one goes through.
+            const sent = await Promise.allSettled([sendToSheet({ ...f, newsletter: f.newsletter === 'Yes' ? 'true' : 'false' }), addDoc(collection(db, 'inquiries'), { ...f, newsletter: f.newsletter === 'Yes', status: 'new', createdAt: Timestamp.now() })]);
+            if (sent.every(r => r.status === 'rejected')) throw new Error('Both saves failed');
             
             // 4. Success handling
             this.showModal();

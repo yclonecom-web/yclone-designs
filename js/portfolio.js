@@ -1,8 +1,10 @@
 import { loadProjects, esc } from './projects.js';
 import { mountGallery, imgTag } from './media.js';
+import { initAsk } from './ask.js';
 const grid = document.getElementById('portfolio-container'), count = document.getElementById('count'),
   chips = document.getElementById('chips'), search = document.getElementById('portfolio-search'), dlg = document.getElementById('project-modal');
 let all = [], cat = 'All', current = [], idx = 0;
+const ask = initAsk(dlg, () => current[idx]);
 const $ = id => document.getElementById(id);
 function draw() {
   const q = search.value.toLowerCase().trim();
@@ -18,7 +20,7 @@ function open(i) {
   mountGallery(dlg.querySelector('.pic'), p.media, p.title); $('modal-title').textContent = p.title; $('modal-category').textContent = p.category;
   $('modal-year').textContent = p.year; $('modal-desc').textContent = p.desc;
   const l = $('modal-link'); l.hidden = !p.link; if (p.link) { l.href = p.link; l.firstElementChild.textContent = p.cta; }
-  $('modal-nav').hidden = current.length < 2; if (!dlg.open) dlg.showModal();
+  ask.reset(); $('modal-nav').hidden = current.length < 2; if (!dlg.open) dlg.showModal();
 }
 try {
   all = await loadProjects();
