@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | Yclone Admin</title>
     <link rel="stylesheet" href="../css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -11,17 +11,12 @@
     <div class="admin-container">
         <!-- Sidebar -->
         <aside class="sidebar">
-            <div class="admin-logo">
-                <h2>YCLONE</h2>
-                <p>CMS Admin</p>
-            </div>
-            <nav class="admin-nav">
-                <a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-                <a href="edit-portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a>
-                <a href="edit-blog.html"><i class="fas fa-feather-alt"></i> Blog</a>
-                <a href="edit-about.html"><i class="fas fa-user-edit"></i> About Page</a>
-                <a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Live Site</a>
-                <a href="#" id="logout-btn" style="margin-top:auto; color: #ff6b6b;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            <div class="admin-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1530FF"/><g fill="none" stroke-width="11" stroke-miterlimit="10"><path d="M19 14l15 26 15-26M34 40v18" stroke="#000" transform="translate(4 3)"/><path d="M19 14l15 26 15-26M34 40v18" stroke="#F2EEE6"/></g></svg><div><h2>YCLONE</h2><p>Studio admin</p></div></div>
+            <nav class="admin-nav" aria-label="Admin">
+                <a href="dashboard.html" class="active" aria-current="page"><i class="fas fa-tachometer-alt"></i> Dashboard</a><a href="edit-portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a><a href="edit-blog.html"><i class="fas fa-feather-alt"></i> Blog</a><a href="edit-services.html"><i class="fas fa-cogs"></i> Services</a><a href="edit-about.html"><i class="fas fa-user-edit"></i> About Page</a>
+                <span class="sep"></span>
+                <a href="../index.html" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Site</a>
+                <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
             </nav>
         </aside>
 
@@ -43,7 +38,13 @@
                     <div class="stat-label">Blog Posts</div>
                 </div>
             </div>
-        </main>
+        <section class="quick"><h2>Quick actions</h2><div class="quick-grid">
+                <a href="edit-portfolio.html"><b><i class="fas fa-briefcase"></i> Portfolio</b><span>Add projects, set categories, card sizes and extra media.</span></a>
+                <a href="edit-blog.html"><b><i class="fas fa-feather-alt"></i> Journal</b><span>Write and format posts, pick card sizes, set the date.</span></a>
+                <a href="edit-services.html"><b><i class="fas fa-cogs"></i> Services</b><span>Update what you offer and how it is described.</span></a>
+                <a href="edit-about.html"><b><i class="fas fa-user-edit"></i> About page</b><span>Edit your story, skills and profile.</span></a>
+                <a href="../index.html" target="_blank" rel="noopener"><b><i class="fas fa-external-link-alt"></i> View live site</b><span>Open the public website in a new tab.</span></a>
+            </div></section></main>
     </div>
 
     <script type="module">
@@ -77,5 +78,5 @@
         }
         loadStats();
     </script>
-</body>
+<script type="module" src="../js/admin-ui.js"></script></body>
 </html>

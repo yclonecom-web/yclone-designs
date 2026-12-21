@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services Manager | Yclone Admin</title>
     <link rel="stylesheet" href="../css/admin.css">
     <link rel="stylesheet" href="../css/admin-portfolio.css">
@@ -11,14 +11,12 @@
 <body>
     <div class="admin-container">
         <aside class="sidebar">
-            <div class="admin-logo"><h2>YCLONE</h2></div>
-            <nav class="admin-nav">
-                <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-                <a href="edit-portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a>
-                <a href="edit-services.html" class="active"><i class="fas fa-cogs"></i> Services</a>
-                <a href="edit-blog.html"><i class="fas fa-feather-alt"></i> Blog</a>
-                <a href="edit-about.html"><i class="fas fa-user-edit"></i> Edit About</a>
-                <a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Live Site</a>
+            <div class="admin-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1530FF"/><g fill="none" stroke-width="11" stroke-miterlimit="10"><path d="M19 14l15 26 15-26M34 40v18" stroke="#000" transform="translate(4 3)"/><path d="M19 14l15 26 15-26M34 40v18" stroke="#F2EEE6"/></g></svg><div><h2>YCLONE</h2><p>Studio admin</p></div></div>
+            <nav class="admin-nav" aria-label="Admin">
+                <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a><a href="edit-portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a><a href="edit-blog.html"><i class="fas fa-feather-alt"></i> Blog</a><a href="edit-services.html" class="active" aria-current="page"><i class="fas fa-cogs"></i> Services</a><a href="edit-about.html"><i class="fas fa-user-edit"></i> About Page</a>
+                <span class="sep"></span>
+                <a href="../index.html" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Site</a>
+                <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
             </nav>
         </aside>
 
@@ -206,5 +204,5 @@
 
         loadServices();
     </script>
-</body>
+<script type="module" src="../js/admin-ui.js"></script></body>
 </html>
