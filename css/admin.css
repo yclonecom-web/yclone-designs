@@ -1,666 +1,84 @@
-/* =========================================
-   1. Variables & Configuration
-   ========================================= */
-:root {
-    /* Color Palette - Deep Blue Theme */
-    --primary-color: #0f2a4a;       /* Deep Navy */
-    --primary-light: #1e4274;       /* Lighter Navy for hovers */
-    --primary-gradient: linear-gradient(160deg, #0f2a4a 0%, #163b65 100%);
-    --accent-color: #3b82f6;        /* Bright Blue for highlights */
-    --accent-glow: rgba(59, 130, 246, 0.3);
-    
-    --text-dark: #111827;           /* Main text */
-    --text-gray: #6b7280;           /* Secondary text */
-    
-    --bg-body: #f3f4f6;             /* Light gray background */
-    --bg-white: #ffffff;            /* Card background */
-    
-    --border-color: #e5e7eb;        /* Subtle borders */
-    --danger-color: #ef4444;        /* Red for delete/errors */
-    --success-color: #10b981;       /* Green for success */
-
-    /* Layout & Animation Dimensions */
-    --sidebar-width-desktop: 260px;
-    --sidebar-width-mobile: 70px;
-    --sidebar-width: var(--sidebar-width-desktop); /* Dynamic State */
-    
-    --header-height: 70px;
-    --radius: 12px;
-    
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    
-    /* Transitions */
-    --trans-speed: 0.35s;
-    --trans-curve: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg-body);
-    color: var(--text-dark);
-    line-height: 1.6;
-    font-size: 15px;
-    overflow-x: hidden;
-}
-
-a { text-decoration: none; color: inherit; }
-ul { list-style: none; }
-img { max-width: 100%; display: block; border-radius: 4px; }
-
-/* =========================================
-   2. Responsive Layout Structure
-   ========================================= */
-.admin-container {
-    display: flex;
-    min-height: 100vh;
-    position: relative;
-}
-
-/* --- Animated Sidebar --- */
-.sidebar {
-    width: var(--sidebar-width);
-    background: var(--primary-gradient);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    height: 100vh;
-    left: 0;
-    top: 0;
-    z-index: 1000;
-    overflow: hidden; /* Clips content when shrunk */
-    white-space: nowrap; /* Prevents text wrapping */
-    box-shadow: var(--shadow-lg);
-    
-    /* The Magic Animation */
-    transition: width var(--trans-speed) var(--trans-curve);
-}
-
-.admin-main {
-    flex: 1;
-    margin-left: var(--sidebar-width); /* Pushes content based on sidebar size */
-    padding: 30px;
-    width: 100%;
-    
-    /* Content Slide Animation */
-    transition: margin-left var(--trans-speed) var(--trans-curve);
-}
-
-/* =========================================
-   3. Sidebar Components
-   ========================================= */
-.admin-logo {
-    height: var(--header-height);
-    min-height: var(--header-height);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 24px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    overflow: hidden;
-}
-
-.admin-logo h2 {
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    transition: opacity 0.2s;
-}
-.admin-logo p {
-    font-size: 0.8rem;
-    opacity: 0.6;
-    transition: opacity 0.2s;
-}
-
-.admin-nav {
-    flex: 1;
-    padding: 24px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    overflow-y: auto;
-    overflow-x: hidden;
-}
-
-/* Navigation Links */
-.admin-nav a {
-    padding: 12px 22px;
-    color: #cbd5e1;
-    display: flex;
-    align-items: center;
-    gap: 16px; /* Space between icon and text */
-    font-weight: 500;
-    position: relative;
-    transition: all 0.2s ease-in-out;
-    border-left: 3px solid transparent;
-}
-
-.admin-nav a:hover {
-    color: white;
-    background-color: rgba(255,255,255,0.08);
-    padding-left: 26px; /* Subtle slide effect */
-}
-
-.admin-nav a.active {
-    color: white;
-    background-color: rgba(255,255,255,0.1);
-    border-left-color: var(--accent-color);
-}
-
-/* Icon centering logic */
-.admin-nav i { 
-    width: 24px; 
-    font-size: 1.1rem;
-    text-align: center;
-    flex-shrink: 0; /* Prevents icon from squishing */
-    transition: color 0.2s;
-}
-
-.admin-nav a.active i {
-    color: var(--accent-color);
-}
-
-/* Logout Button Special Styling */
-#logout-btn {
-    margin-top: auto;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 20px;
-    padding-bottom: 20px;
-}
-#logout-btn:hover {
-    background-color: rgba(239, 68, 68, 0.1); /* Red tint */
-    color: #fca5a5;
-}
-
-/* =========================================
-   4. Main Content Area
-   ========================================= */
-.admin-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    background: var(--bg-white);
-    padding: 20px 30px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    
-    /* Entry Animation */
-    animation: fadeInDown 0.6s ease-out;
-}
-
-.admin-header h1 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--primary-color);
-}
-
-/* Stats & Grid Animations */
-.stats-grid, .projects-grid {
-    animation: fadeInUp 0.6s ease-out 0.2s both;
-}
-
-@keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* =========================================
-   5. Responsive Mechanics (The "Magic")
-   ========================================= */
-
-/* Tablet & Mobile: Default to Icon Rail */
-@media (max-width: 992px) {
-    :root {
-        --sidebar-width: var(--sidebar-width-mobile); /* 70px */
-    }
-
-    /* Adjust logo for icon-only mode */
-    .admin-logo {
-        padding: 0;
-        align-items: center;
-    }
-    .admin-logo h2, .admin-logo p {
-        display: none; /* Hide text in collapsed state */
-    }
-    /* Optional: Add a pseudo-element logo icon here if needed */
-    .admin-logo::after {
-        content: 'Y'; /* Simple text logo fallback */
-        font-weight: 900;
-        font-size: 2rem;
-        color: var(--accent-color);
-    }
-
-    /* Center icons in nav */
-    .admin-nav a {
-        justify-content: center;
-        padding: 16px 0;
-        gap: 0;
-    }
-    
-    .admin-nav a:hover {
-        padding-left: 0; /* Remove slide effect in collapsed mode */
-        background-color: var(--primary-light);
-    }
-
-    /* Hide text nodes */
-    .admin-nav a {
-        font-size: 0; /* Hides text while keeping accessibility tree technically okay */
-    }
-    .admin-nav i {
-        font-size: 1.4rem; /* Larger icons for easier tapping */
-        margin: 0;
-    }
-
-    /* --- Expansion Interaction --- */
-    /* When user hovers (desktop) or touches (mobile) the sidebar */
-    .sidebar:hover {
-        width: var(--sidebar-width-desktop); /* Expand to 260px */
-        align-items: flex-start; /* Re-align items to left */
-    }
-
-    .sidebar:hover .admin-logo {
-        align-items: flex-start;
-        padding: 0 24px;
-    }
-    .sidebar:hover .admin-logo::after { display: none; }
-    .sidebar:hover .admin-logo h2, 
-    .sidebar:hover .admin-logo p { 
-        display: block; 
-        animation: fadeIn 0.3s ease;
-    }
-
-    .sidebar:hover .admin-nav a {
-        font-size: 1rem;
-        justify-content: flex-start;
-        padding: 12px 24px;
-        gap: 16px;
-    }
-
-    .sidebar:hover .admin-nav i {
-        font-size: 1.1rem;
-    }
-    
-    /* Ensure content doesn't jump when sidebar hovers */
-    /* The sidebar floats OVER the content on hover */
-    .admin-main {
-        margin-left: var(--sidebar-width-mobile);
-    }
-}
-
-/* Mobile Specific Tweaks */
-@media (max-width: 576px) {
-    .admin-main {
-        padding: 20px 15px; /* Less padding on small screens */
-    }
-    
-    .admin-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-/* =========================================
-   6. General UI Components (Buttons, Cards)
-   ========================================= */
-
-/* Buttons */
-.btn-primary, .btn-secondary, .btn-edit, .btn-delete, .login-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 500;
-    cursor: pointer;
-    border: none;
-    transition: all 0.2s;
-    font-size: 0.95rem;
-    letter-spacing: 0.01em;
-}
-
-.btn-primary {
-    background: var(--primary-color);
-    color: white;
-    box-shadow: 0 4px 6px rgba(15, 42, 74, 0.2);
-}
-.btn-primary:hover { 
-    background-color: var(--primary-light); 
-    transform: translateY(-1px);
-    box-shadow: 0 6px 8px rgba(15, 42, 74, 0.3);
-}
-
-.btn-secondary {
-    background-color: white;
-    border: 1px solid var(--border-color);
-    color: var(--text-dark);
-}
-.btn-secondary:hover { background-color: #f9fafb; border-color: #d1d5db; }
-
-.btn-edit {
-    background-color: #eff6ff;
-    color: #2563eb;
-    padding: 6px 14px;
-    font-size: 0.85rem;
-}
-.btn-edit:hover { background-color: #dbeafe; }
-
-.btn-delete {
-    background-color: #fef2f2;
-    color: #dc2626;
-    padding: 6px 14px;
-    font-size: 0.85rem;
-}
-.btn-delete:hover { background-color: #fee2e2; }
-
-/* Forms */
-.form-group { margin-bottom: 24px; }
-
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: var(--text-dark);
-    font-size: 0.9rem;
-}
-
-.form-control {
-    width: 100%;
-    padding: 12px 16px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: all 0.2s;
-    background-color: #fff;
-}
-
-.form-control:focus {
-    outline: none;
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 4px var(--accent-glow);
-}
-
-textarea.form-control { resize: vertical; min-height: 100px; }
-
-.form-check {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.form-check input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--primary-color);
-}
-
-/* =========================================
-   7. Dashboard Widgets
-   ========================================= */
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 24px;
-}
-
-.stat-card {
-    background: var(--bg-white);
-    padding: 30px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border: 1px solid var(--border-color);
-    transition: transform 0.2s;
-}
-
-.stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-}
-
-.stat-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-}
-
-.stat-icon.blue { background: #e0f2fe; color: #0284c7; }
-.stat-icon.green { background: #dcfce7; color: #16a34a; }
-
-.stat-value {
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: var(--primary-color);
-    line-height: 1.1;
-}
-
-.stat-label {
-    color: var(--text-gray);
-    font-weight: 500;
-    margin-top: 5px;
-}
-
-/* =========================================
-   8. Project & Blog Grid
-   ========================================= */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 24px;
-}
-
-.project-card {
-    background: var(--bg-white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.3s;
-    border: 1px solid var(--border-color);
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg);
-}
-
-.project-image img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.project-content {
-    padding: 24px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.project-content h3 {
-    font-size: 1.25rem;
-    margin-bottom: 10px;
-    color: var(--primary-color);
-    font-weight: 700;
-}
-
-.project-content p {
-    color: var(--text-gray);
-    font-size: 0.95rem;
-    flex: 1;
-    margin-bottom: 20px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.project-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color);
-}
-
-/* =========================================
-   9. Modals
-   ========================================= */
-.modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(15, 42, 74, 0.75); /* Darker overlay */
-    backdrop-filter: blur(4px);
-    z-index: 2000;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.modal-overlay.active, 
-.modal-overlay[style*="display: flex"] { 
-    display: flex !important;
-    opacity: 1;
-}
-
-.project-modal {
-    background: var(--bg-white);
-    width: 100%;
-    max-width: 700px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 40px;
-    border-radius: 16px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    transform: scale(0.95);
-    transition: transform 0.3s;
-}
-
-.modal-overlay.active .project-modal,
-.modal-overlay[style*="display: flex"] .project-modal {
-    transform: scale(1);
-}
-
-.project-modal h2 {
-    color: var(--primary-color);
-    margin-bottom: 30px;
-    padding-bottom: 15px;
-    border-bottom: 2px solid var(--bg-body);
-    font-size: 1.5rem;
-}
-
-/* =========================================
-   10. Login Page
-   ========================================= */
-.login-container {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle at center, #1e3a8a 0%, var(--primary-color) 100%);
-    padding: 20px;
-}
-
-.login-header {
-    text-align: center;
-    color: white;
-    margin-bottom: 40px;
-}
-
-.login-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-    text-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-.login-form {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    padding: 40px;
-    border-radius: 16px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    width: 100%;
-    max-width: 420px;
-}
-
-.input-with-icon {
-    position: relative;
-}
-
-.input-with-icon i {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-gray);
-    z-index: 10;
-}
-
-.input-with-icon input {
-    padding-left: 45px;
-}
-
-.login-btn {
-    width: 100%;
-    margin-top: 20px;
-    padding: 14px;
-    font-size: 1.1rem;
-    background: var(--accent-color);
-}
-.login-btn:hover {
-    background: #2563eb;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
-}
-
-.back-to-site {
-    color: rgba(255,255,255,0.6);
-    margin-top: 30px;
-    font-size: 0.9rem;
-    padding: 8px 16px;
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.2);
-    transition: all 0.2s;
-}
-
-.back-to-site:hover {
-    color: white;
-    background: rgba(255,255,255,0.1);
-    border-color: rgba(255,255,255,0.4);
-}
+/* Yclone admin: one design system for every admin page. Fonts are the same as the public site. */
+@font-face{font-family:Archivo;src:url(../assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--paper:#F2EEE6;--card:#FBF9F4;--ink:#0a0a0a;--blue:#1530FF;--muted:#6a665d;--line:rgba(0,0,0,.14);--wash:#E8E3D8;--danger:#B3112B;--ok:#0A6B2D;--side:15.5rem;--ease:cubic-bezier(.2,.7,.1,1);--font:Archivo,system-ui,-apple-system,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{font-stretch:118%;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0}
+/* layout */
+.admin-container{display:grid;grid-template-columns:var(--side) 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:#000;color:var(--paper);display:flex;flex-direction:column;padding:1.4rem 1rem;overflow-y:auto}
+.admin-logo{display:flex;align-items:center;gap:.7rem;padding:.2rem .5rem 1.6rem}.admin-logo svg{width:2.2rem;height:2.2rem;flex:none}
+.admin-logo h2{font-size:1.15rem;font-stretch:125%;font-weight:900;letter-spacing:-.02em;line-height:1}.admin-logo p{margin:.25rem 0 0;font-size:.72rem;color:#8d897f;letter-spacing:.04em}
+.admin-nav{display:flex;flex-direction:column;gap:.25rem;flex:1}
+.admin-nav a{display:flex;align-items:center;gap:.8rem;padding:.72rem .85rem;border-radius:10px;color:#cfcabf;text-decoration:none;font-weight:500;font-size:.95rem;transition:background .25s,color .25s,transform .25s var(--ease)}
+.admin-nav a:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(3px)}
+.admin-nav a.active{background:var(--blue);color:#fff;font-weight:600}.admin-nav i{width:1.15rem;text-align:center;font-size:.95rem}
+.admin-nav .sep{height:1px;background:rgba(255,255,255,.12);margin:.7rem .3rem}
+#logout-btn{margin-top:auto!important;color:#ff9d9d!important;border-top:1px solid rgba(255,255,255,.12);border-radius:0 0 10px 10px}#logout-btn:hover{background:rgba(255,80,80,.14)!important;color:#fff!important}
+.admin-main{padding:clamp(1.25rem,3.4vw,3rem);max-width:78rem;width:100%;min-width:0}
+.admin-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-bottom:1.4rem;margin-bottom:2rem;border-bottom:1.5px solid var(--ink)}
+.admin-header h1{font-size:clamp(1.7rem,3vw,2.5rem)}.admin-header p{margin:0;color:var(--muted)}
+/* buttons */
+.btn-primary,.btn-secondary,.btn-edit,.btn-delete,.login-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;padding:.55rem 1.2rem;border-radius:99px;border:1.5px solid var(--ink);font:600 .92rem var(--font);cursor:pointer;text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .2s var(--ease)}
+.btn-primary,.login-btn{background:var(--blue);border-color:var(--blue);color:#fff}.btn-primary:hover,.login-btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn-secondary{background:transparent;color:var(--ink)}.btn-secondary:hover{background:var(--ink);color:var(--paper)}
+.btn-edit{background:var(--wash);border-color:transparent;color:var(--ink)}.btn-edit:hover{background:var(--ink);color:#fff}
+.btn-delete{background:transparent!important;border-color:var(--danger)!important;color:var(--danger)!important}.btn-delete:hover{background:var(--danger)!important;color:#fff!important}
+button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.55;cursor:wait}
+/* stats + quick actions */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-bottom:2.5rem}
+.stat-card{background:var(--card);border:1.5px solid var(--ink);border-radius:16px;padding:1.3rem;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}.stat-card:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--blue)}
+.stat-icon{width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;background:var(--wash);margin-bottom:1rem}.stat-icon.blue{background:var(--blue);color:#fff}.stat-icon.green{background:var(--ok);color:#fff}
+.stat-value{font:900 clamp(2rem,4vw,3rem)/1 var(--font);font-stretch:125%;letter-spacing:-.03em}.stat-label{color:var(--muted);margin-top:.3rem}
+.quick h2{font-size:1.3rem;margin-bottom:1rem}.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.quick-grid a{display:block;padding:1.1rem 1.2rem;border:1.5px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;transition:border-color .25s,background .25s,transform .3s var(--ease)}
+.quick-grid a:hover{border-color:var(--blue);background:#fff;transform:translateY(-3px)}.quick-grid b{display:flex;align-items:center;gap:.6rem;font-weight:700}.quick-grid b i{color:var(--blue)}.quick-grid span{display:block;color:var(--muted);font-size:.9rem;margin-top:.25rem}
+/* cards */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.2rem}
+.project-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .25s,box-shadow .3s var(--ease)}
+.project-card:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 8px 0 -2px var(--blue)}
+.project-image{aspect-ratio:4/3;background:var(--wash);overflow:hidden}.project-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}.project-card:hover .project-image img{transform:scale(1.04)}
+.project-content{padding:1rem 1.1rem .3rem;flex:1}.project-content h3{font-size:1.1rem;margin-bottom:.35rem}.project-content p{margin:.15rem 0;color:var(--muted);font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.project-actions{display:flex;gap:.5rem;padding:.8rem 1.1rem 1.1rem}.project-actions button{flex:1}
+.loading-spinner{grid-column:1/-1;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:.7rem;padding:3rem 1rem}
+.loading-spinner::before{content:"";width:1.2rem;height:1.2rem;border:2.5px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+/* forms */
+.form-group{margin-bottom:1.1rem}label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.4rem}
+.form-row{display:flex;gap:1rem;flex-wrap:wrap}.form-row .form-group{flex:1;min-width:12rem}
+.form-control,select,input[type=date],.input-with-icon input{width:100%;min-height:46px;padding:.65rem .9rem!important;margin-bottom:0!important;border:1.5px solid rgba(0,0,0,.32);border-radius:10px;background:#fff;color:var(--ink);font:400 1rem var(--font);transition:border-color .2s,box-shadow .2s}
+textarea.form-control{min-height:110px;resize:vertical;line-height:1.55}
+.form-control:hover{border-color:var(--ink)}.form-control:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(21,48,255,.16)}
+.form-check{display:flex;align-items:center;gap:.6rem}.form-check input[type=checkbox],input[type=radio]{width:1.15rem;height:1.15rem;accent-color:var(--blue)}.form-check label{margin:0;font-weight:500}
+.hint,small{color:var(--muted);font-size:.85rem}code{background:var(--wash);padding:.1rem .35rem;border-radius:4px;font-size:.85em}
+fieldset{border:1.5px solid var(--line)!important;border-radius:12px;background:rgba(255,255,255,.5)}legend{font-weight:700!important}
+.editor-wrapper{background:#fff;border-radius:10px}
+/* modal */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(10,10,10,.58);backdrop-filter:blur(3px);padding:1.2rem;overflow-y:auto}
+.modal-overlay.active,.modal-overlay[style*="display: flex"]{display:flex!important;justify-content:center;align-items:flex-start}
+.project-modal{background:var(--card)!important;width:min(52rem,100%)!important;max-width:none!important;max-height:none!important;margin:auto;padding:clamp(1.2rem,3vw,2rem)!important;border:1.5px solid var(--ink);border-radius:20px!important;box-shadow:10px 10px 0 var(--blue);animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.project-modal h2{font-size:1.6rem;margin-bottom:1.3rem;padding-bottom:1rem;border-bottom:1.5px solid var(--ink)}
+.project-modal form>div:last-child{display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:-2rem;background:linear-gradient(transparent,var(--card) 35%);padding:1.4rem 0 .2rem;margin-top:1rem}
+/* login */
+body:has(.login-container){display:grid;place-items:center;min-height:100vh;padding:1.2rem;background:var(--paper)}
+.login-container{width:min(26rem,100%);background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:clamp(1.5rem,5vw,2.4rem);box-shadow:10px 10px 0 var(--blue)}
+.login-header{margin-bottom:1.6rem}.login-header h1{font-size:1.7rem;font-stretch:125%;font-weight:900;display:flex;align-items:center;gap:.6rem}.login-header h1 i{color:var(--blue);font-size:1.3rem}.login-header p{margin:.4rem 0 0;color:var(--muted)}
+.input-with-icon{position:relative}.input-with-icon>i{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--muted);z-index:1}.input-with-icon input{padding-left:2.5rem!important}
+.pw-toggle{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:0;font:600 .8rem var(--font);color:var(--blue);cursor:pointer;padding:.5rem}.input-with-icon:has(.pw-toggle) input{padding-right:4rem!important}
+.login-btn{width:100%;min-height:50px;margin-top:.4rem}.error-message{border-radius:10px!important;font-size:.92rem}
+.login-footer{text-align:center;margin-top:1.4rem}.back-to-site{color:var(--muted);font-size:.92rem;text-underline-offset:4px}.back-to-site:hover{color:var(--blue)}
+/* phones and tablets: sidebar becomes a sticky top bar */
+@media(max-width:60rem){
+ .admin-container{display:block}
+ .sidebar{position:sticky;top:0;z-index:60;height:auto;flex-direction:row;align-items:center;gap:.4rem;padding:.55rem .7rem;overflow:visible}
+ .admin-logo{padding:0 .4rem 0 0}.admin-logo p{display:none}.admin-logo svg{width:1.9rem;height:1.9rem}.admin-logo h2{font-size:1rem}
+ .admin-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;flex:1;gap:.2rem}.admin-nav::-webkit-scrollbar{display:none}
+ .admin-nav a{flex:none;padding:.6rem .8rem;min-height:44px;font-size:.88rem;white-space:nowrap}.admin-nav a:hover{transform:none}.admin-nav .sep{display:none}
+ #logout-btn{margin-top:0!important;border-top:0}
+ .admin-header{margin-bottom:1.4rem}.projects-grid{grid-template-columns:1fr 1fr}
+ .modal-overlay{padding:0}.project-modal{border-radius:0!important;min-height:100vh;box-shadow:none;border:0;width:100%!important}.project-modal form>div:last-child{bottom:-1.2rem}
+}
+@media(max-width:34rem){.projects-grid{grid-template-columns:1fr}.btn-primary,.admin-header .btn-primary{width:100%}.form-row .form-group{min-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
